@@ -1,24 +1,59 @@
 # IRL4YOU SRTLA Receiver: Installation
 
-Du brauchst einen Linux-Server (Ubuntu oder Debian) mit Docker und Docker Compose, SSH-Zugang mit `sudo` und für HTTPS eine Domain, die auf den Server zeigt.
+Du brauchst einen Linux-Server (Ubuntu oder Debian) mit Docker und Docker Compose und SSH-Zugang mit `sudo`. Für HTTPS im Internet brauchst du keine eigene Domain: die automatische sslip.io-Adresse (Variante 1) reicht.
 
 ## Schnellstart: ein Befehl
 
 Aktualisiert das System, richtet Git und Docker ein, holt das Paket und installiert alles. Als normaler Benutzer mit `sudo` ausführen.
 
-Mit eigener Domain (HTTPS) und SSH nur mit Schlüssel:
+Es gibt drei Varianten. Für einen Server im Internet (Rechenzentrum, VPS) nimmst du am besten die erste.
 
-```bash
-wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --caddy meine.domain.de --ssh-haerten
-```
+### Variante 1: automatische Domain über sslip.io (empfohlen, nichts zu beantragen)
 
-Ohne Domain (Verwaltung im eigenen Netz über IP und Port):
+Du brauchst **keine eigene Domain** und musst **nichts beantragen oder anmelden**. [sslip.io](https://sslip.io) ist ein öffentlicher Namensdienst, der einen Namen mit eingebauter IP wieder in diese IP umrechnet: `203-0-113-7.sslip.io` zeigt von selbst auf `203.0.113.7`. Die Installation bildet diesen Namen aus der öffentlichen IP deines Servers, und Caddy holt dafür automatisch ein echtes HTTPS-Zertifikat von Let's Encrypt. Die Verwaltung ist danach unter `https://203-0-113-7.sslip.io/schluessel` erreichbar (mit deiner IP).
+
+**Warum das die beste Wahl ist:** Du bekommst einen eigenen Domainnamen, der **nichts kostet**, und ein **echtes, vom Browser anerkanntes Zertifikat** von Let's Encrypt. Es gibt keine Zertifikatswarnung, und Anmeldung, Passwort und Schlüssel laufen verschlüsselt über HTTPS. Das ist für die Verwaltung und die Statistikseite im Internet die sicherste Einrichtung, besser als der Zugriff nur über IP und Port. Nur wer einen festen, selbst gewählten Namen möchte, nimmt Variante 2.
 
 ```bash
 wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh
 ```
 
-Während der Installation läuft nur ein Fortschrittsbalken. Das Skript fragt einmal, **wo der Server steht**: **1** (oder Enter) für Zuhause/eigenes Netz, **2** für Rechenzentrum/Internet. Bei 2 gibst du deine Domain ein oder drückst Enter für eine automatische Adresse aus der IP (sslip.io); Caddy richtet dann HTTPS mit Let's Encrypt ein. Am Ende zeigt das Skript in einer Zusammenfassung die **Adresse der Verwaltung**, den **Einmalcode**, die Sendeadressen und die freizugebenden Ports. Das Paket liegt danach in `~/srtla-receiver` (dort später auch `bash update.sh`). Weiter mit Schritt 3. Wer es lieber von Hand macht, nimmt die Schritte 0 bis 2.
+Das Skript fragt nach der Sprache und danach, **wo der Server steht**. Wähle **2** (Rechenzentrum/Internet) und drücke bei der Frage nach der Domain einfach **Enter**. Die Adresse steht am Ende in der Zusammenfassung. Wer die Adresse selbst vorgeben will, setzt die IP mit Bindestrichen statt Punkten ein:
+
+```bash
+wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --caddy 203-0-113-7.sslip.io
+```
+
+Voraussetzungen und Hinweise:
+
+- Der Server hat eine **öffentliche IP-Adresse** (nicht hinter einem Anschluss ohne eigene öffentliche IP, wie bei manchen Mobilfunk- oder Glasfaser-Zugängen).
+- **Die Ports 80/TCP und 443/TCP müssen von außen offen sein**, in der Firewall des Servers und bei Cloud-Anbietern zusätzlich in deren Konsole (bei Oracle: Sicherheitsliste des Netzwerks). Let's Encrypt prüft darüber, dass der Server wirklich unter dem Namen antwortet. Zuhause braucht es dafür eine Portweiterleitung im Router.
+- Ändert sich die öffentliche IP, ändert sich auch die Adresse. Für eine feste, lesbare Adresse nimm Variante 2.
+- Das Zertifikat wird beim ersten Aufruf automatisch geholt und erneuert sich selbst. Es dauert beim ersten Mal einen Moment.
+
+### Variante 2: eigene Domain
+
+Wenn dir eine Domain gehört, lege bei deinem Domain-Anbieter einen **A-Eintrag** an, der auf die öffentliche IP des Servers zeigt, und warte, bis er gilt. Danach, mit SSH nur mit Schlüssel:
+
+```bash
+wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --caddy meine.domain.de --ssh-haerten
+```
+
+Auch hier müssen 80/TCP und 443/TCP offen sein. Die Verwaltung liegt dann unter `https://meine.domain.de/schluessel`.
+
+### Variante 3: ohne Domain (eigenes Netz)
+
+Für einen Server zuhause, auf den nur du in deinem Netz zugreifst. Die Verwaltung läuft über IP und Port, **unverschlüsselt**, deshalb nur im eigenen Netz:
+
+```bash
+wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh
+```
+
+Bei der Frage, wo der Server steht, wählst du **1** (oder Enter). Die Verwaltung liegt dann unter `http://<IP>:8181/schluessel`. Im Rechenzentrum installierst du immer mit Domain (Variante 1 oder 2).
+
+### Was bei allen Varianten gleich ist
+
+Während der Installation läuft nur ein Fortschrittsbalken. Am Ende zeigt das Skript in einer Zusammenfassung die **Adresse der Verwaltung**, den **Einmalcode**, die Sendeadressen und die freizugebenden Ports. Das Paket liegt danach in `~/srtla-receiver` (dort später auch `bash update.sh`). Weiter mit Schritt 3. Wer es lieber von Hand macht, nimmt die Schritte 0 bis 2.
 
 ## 0. Frischer Server: Git und Docker installieren
 
@@ -79,17 +114,30 @@ Das Skript lädt das Image, startet den Empfänger, richtet `fail2ban` ein und z
 
 ## 5. Update
 
+Neue Versionen zeigt die Verwaltung unter **Updates und Hilfe** an („Neue Version verfügbar“). Eingespielt wird nie automatisch. Du startest das Update selbst, als normaler Benutzer (nicht als root), auf dem Server:
+
 ```bash
 cd ~/srtla-receiver && git pull && bash update.sh
 ```
 
-`git pull` holt zuerst die neuesten Skripte (auch die Sprachabfrage Deutsch/English), danach läuft das Update. Das Skript sichert die Daten, holt die neueste Version und wechselt. Geht etwas schief, kehrt es von selbst zurück. Von Hand zurück:
+**Was dabei passiert:**
+
+1. `git pull` holt die neuesten Skripte (auch die Sprachabfrage Deutsch/English).
+2. Das Skript fragt nach der Sprache und sucht den laufenden Container und das Daten-Volume.
+3. Es sichert die Daten in `sicherung/` (nur für den Besitzer lesbar, die Schlüssel stehen darin im Klartext: sicher aufbewahren).
+4. Es lädt das neue Image von Docker Hub und stellt `compose.yaml` darauf um.
+5. Es ersetzt den Container. Die Daten bleiben im Volume.
+6. Es vergleicht die Daten vorher und nachher. „Daten identisch“ heißt: Zugänge, Schlüssel und Streams sind unverändert.
+
+Die Sprache kannst du auch vorgeben, dann kommt keine Rückfrage: `bash update.sh --de` oder `bash update.sh --en`.
+
+**Wenn etwas schiefgeht:** Das Skript kehrt von selbst zum alten Stand zurück. Von Hand geht es so (das alte Image bleibt auf dem Rechner):
 
 ```bash
 bash update.sh --rueckweg
 ```
 
-Zugänge, Schlüssel und Streams bleiben erhalten. Neue Versionen zeigt die Verwaltung unter **Updates und Hilfe** an, dort stehen auch die Links zum Melden von Fehlern und Wünschen.
+Zeigt die Verwaltung danach noch die alte Version, lade die Seite hart neu und prüfe, ob du den richtigen Server geöffnet hast. Die Version steht auch unten auf jeder Seite.
 
 ## 6. Sicherung
 
