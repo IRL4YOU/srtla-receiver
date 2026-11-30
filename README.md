@@ -4,6 +4,8 @@ Empfänger für IRL-Streaming: nimmt gebündelte Mobilfunk-Übertragungen (SRTLA
 
 *English in short:* SRTLA/SRT ingest with per-stream keys, web admin, backups and fail2ban hardening, packaged as a Docker image. Documentation is in German.
 
+Ausführliche Anleitung: [irl4you.de/srtla-server-docker.html](https://irl4you.de/srtla-server-docker.html) (English: [irl4you.de/en/srtla-server-docker.html](https://irl4you.de/en/srtla-server-docker.html)). Hintergrund zu SRTLA: [irl4you.de/srtla.html](https://irl4you.de/srtla.html).
+
 ## Schnellstart
 
 Ein Befehl auf einem frischen Ubuntu- oder Debian-Server (aktualisiert das System, richtet Git und Docker ein, installiert alles):
