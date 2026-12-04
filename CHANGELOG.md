@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.0.2
+
+- Aktuelle Paketstände im Image: nginx 1.30.8, OpenSSL 3.5.10 sowie neuere busybox, libxml2 und zlib (Basis Alpine 3.24.4).
+- Funktionen, SRT, SRTLA und Verwaltung sind unverändert.
+- Das Image besteht aus einer einzigen Schicht und ist etwas kleiner als 1.0.1.
+- Die Benutzernummer im Container ist fest (101:102), damit vorhandene Daten nach Updates lesbar bleiben.
+
 ## 1.0.1
 
 - Oberfläche zweisprachig: Deutsch und English, Umschalter DE | EN oben in der Leiste (gemerkt im Browser, Standard: Browsersprache).
