@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.0.3
+
+- Deutlich weniger Log: Fragt eine Wiedergabe (OBS) an, obwohl niemand sendet, steht das einmal im Log, danach nur noch alle 10 Minuten als Zusammenfassung.
+- Interne Vergleichswerte des SRTLA-Empfängers stehen nicht mehr im Log.
+- Auch die Meldungen des SRTLA-Empfängers laufen jetzt durch den Filter, der Schlüssel unkenntlich macht.
+
 ## 1.0.2
 
 - Aktuelle Paketstände im Image: nginx 1.30.8, OpenSSL 3.5.10 sowie neuere busybox, libxml2 und zlib (Basis Alpine 3.24.4).
