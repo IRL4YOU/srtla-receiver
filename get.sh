@@ -3,8 +3,8 @@
 # System aktualisieren, Git und Docker einrichten, Paket holen, installieren. Angezeigt wird nur ein Fortschrittsbalken.
 # Sprache: --de / --en (sonst Rueckfrage am Terminal); wird an install.sh weitergegeben.
 # Aufruf als normaler Benutzer mit sudo-Recht:
-#   wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh [--caddy DOMAIN] [--ssh-haerten] [--ja] [--ausfuehrlich]
-# Alle Optionen werden an install.sh weitergegeben (siehe DETAILS.md). Ohne --caddy gibt es HTTPS ueber die IP (selbst signiertes Zertifikat).
+#   wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh [--ssh-haerten] [--caddy DOMAIN] [--ja] [--ausfuehrlich]
+# Alle Optionen werden an install.sh weitergegeben (siehe DETAILS.md). Ohne --caddy wird gefragt: 2 und Enter = kostenlose Adresse aus der IP (sslip.io) mit HTTPS, 1 = zuhause.
 set -u
 L=""
 t() { if [ "$L" = en ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
