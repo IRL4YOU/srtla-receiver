@@ -12,6 +12,14 @@ Ausführliche Anleitung auf Deutsch: https://irl4you.de/srtla-server-docker.html
 
 Läuft der Empfänger auf einem Server im Rechenzentrum, müssen am eigenen Router keine Ports geöffnet werden: Sende-App und OBS verbinden sich selbst mit dem Server. Die Ports werden nur dort freigegeben. Das hilft besonders bei Anschlüssen ohne eigene öffentliche IPv4-Adresse (DS-Lite, CGNAT). In der Regel genügt ein kleiner, günstiger Mietserver mit öffentlicher IPv4-Adresse.
 
+## Raspberry Pi und ARM
+
+Ab `1.0.3` gibt es das Image für normale PCs und Server (`amd64`) und für ARM mit 64 Bit (`arm64`). Docker wählt automatisch das passende, die Befehle für Installation und Update sind dieselben.
+
+Getestet auf einem Raspberry Pi 3 Model B+ (1 GB) mit Raspberry Pi OS Lite (64 Bit): Installation, 164 Funktionstests und ein 1080p-Testbild mit Wiedergabe. Bis 30 Mbit/s lag die Gesamtauslastung unter 20 %. Mit steigender Bitrate gingen mehr Pakete verloren und wurden erneut angefordert (bei 20 Mbit/s 180, bei 30 Mbit/s rund 1100 in 60 Sekunden, keines endgültig verworfen). Gemessen im Heimnetz per Kabel, nicht über Mobilfunk. Andere ARM-Geräte und ARM-Server sind nicht getestet, 32-Bit-Systeme werden nicht unterstützt.
+
+Beim Raspberry Pi: SSH ist ab Werk ausgeschaltet (im Raspberry Pi Imager beim Beschreiben einschalten), und das Netzteil muss ausreichen (beim Pi 3 B+ 5 V und mindestens 2,5 A).
+
 ## Installation
 
 Empfohlen ist das Paket auf GitHub: Ein Befehl auf einem frischen Ubuntu- oder Debian-Server aktualisiert das System, richtet Git, Docker und `fail2ban` ein und installiert den Empfänger. Als normaler Benutzer mit `sudo` ausführen. Das Skript fragt am Anfang nach der Sprache (Deutsch oder English; oder gleich `--de` / `--en` anhängen).
@@ -46,7 +54,7 @@ Ohne Internet auf dem Server: eine Image-Datei `srtla-*.tar.gz` (mit `.sha256`) 
 
 ## Tags
 
-`1.0.3` (feste Version: deutlich weniger Log), `1.0.2` (aktuelle Paketstände), `1.0.1` (zweisprachige Oberfläche, Sprachabfrage bei Installation und Update), `1.0.0`, `latest` (neueste Version, wird von `update.sh` verwendet). Das Image ist für `amd64` gebaut.
+`1.0.3` (feste Version: deutlich weniger Log), `1.0.2` (aktuelle Paketstände), `1.0.1` (zweisprachige Oberfläche, Sprachabfrage bei Installation und Update), `1.0.0`, `latest` (neueste Version, wird von `update.sh` verwendet). Ab `1.0.3` ist das Image für `amd64` und `arm64` gebaut, ältere Versionen nur für `amd64`. `1.0.3-arm64` enthält nur die ARM-Fassung.
 
 **Nur das Image ohne Paket:** läuft ohne `fail2ban` und ohne die Trennung des Schlüssels vom Datenvolumen. Das Paket ist der empfohlene Weg.
 
@@ -67,6 +75,14 @@ Detailed guide in English: https://irl4you.de/en/srtla-server-docker.html
 ### No port forwarding at home
 
 If the receiver runs on a server in a data centre, you don't need to open any ports on your own router: the sending app and OBS connect to the server themselves. Ports are only opened there. This helps especially with connections that have no public IPv4 address of their own (DS-Lite, CGNAT). A small, inexpensive rented server with a public IPv4 address is usually enough.
+
+### Raspberry Pi and ARM
+
+Starting with `1.0.3` the image is available for regular PCs and servers (`amd64`) and for 64-bit ARM (`arm64`). Docker picks the right one automatically; the install and update commands are the same.
+
+Tested on a Raspberry Pi 3 Model B+ (1 GB) with Raspberry Pi OS Lite (64-bit): installation, 164 functional tests and a 1080p test picture with playback. Up to 30 Mbit/s total CPU load stayed below 20 %. With higher bitrates more packets were lost and requested again (180 at 20 Mbit/s, about 1100 at 30 Mbit/s within 60 seconds, none dropped for good). Measured in a wired home network, not over cellular. Other ARM devices and ARM servers are untested; 32-bit systems are not supported.
+
+On the Raspberry Pi: SSH is off by default (enable it in Raspberry Pi Imager when writing the card), and the power supply must be strong enough (Pi 3 B+: 5 V, at least 2.5 A).
 
 ### Installation
 
@@ -102,7 +118,7 @@ Without internet on the server: put an image file `srtla-*.tar.gz` (with `.sha25
 
 ### Tags
 
-`1.0.3` (fixed version: much less logging), `1.0.2` (current packages), `1.0.1` (bilingual interface, language prompt for install and update), `1.0.0`, `latest` (newest version, used by `update.sh`). The image is built for `amd64`.
+`1.0.3` (fixed version: much less logging), `1.0.2` (current packages), `1.0.1` (bilingual interface, language prompt for install and update), `1.0.0`, `latest` (newest version, used by `update.sh`). Starting with `1.0.3` the image is built for `amd64` and `arm64`; older versions are `amd64` only. `1.0.3-arm64` contains just the ARM build.
 
 **Image only, without the package:** runs without `fail2ban` and without keeping the key separate from the data volume. The package is the recommended way.
 
