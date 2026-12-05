@@ -8,6 +8,10 @@ Anleitung und Quelltext der geänderten Open-Source-Teile: https://github.com/IR
 
 Ausführliche Anleitung auf Deutsch: https://irl4you.de/srtla-server-docker.html
 
+## Keine Portfreigaben zu Hause
+
+Läuft der Empfänger auf einem Server im Rechenzentrum, müssen am eigenen Router keine Ports geöffnet werden: Sende-App und OBS verbinden sich selbst mit dem Server. Die Ports werden nur dort freigegeben. Das hilft besonders bei Anschlüssen ohne eigene öffentliche IPv4-Adresse (DS-Lite, CGNAT). In der Regel genügt ein kleiner, günstiger Mietserver mit öffentlicher IPv4-Adresse.
+
 ## Installation
 
 Empfohlen ist das Paket auf GitHub: Ein Befehl auf einem frischen Ubuntu- oder Debian-Server aktualisiert das System, richtet Git, Docker und `fail2ban` ein und installiert den Empfänger. Als normaler Benutzer mit `sudo` ausführen. Das Skript fragt am Anfang nach der Sprache (Deutsch oder English; oder gleich `--de` / `--en` anhängen).
@@ -59,6 +63,10 @@ Receiver for IRL streaming: accepts bonded cellular streams (SRTLA) and plain SR
 Instructions and source code of the modified open-source parts: https://github.com/IRL4YOU/srtla-receiver
 
 Detailed guide in English: https://irl4you.de/en/srtla-server-docker.html
+
+### No port forwarding at home
+
+If the receiver runs on a server in a data centre, you don't need to open any ports on your own router: the sending app and OBS connect to the server themselves. Ports are only opened there. This helps especially with connections that have no public IPv4 address of their own (DS-Lite, CGNAT). A small, inexpensive rented server with a public IPv4 address is usually enough.
 
 ### Installation
 
