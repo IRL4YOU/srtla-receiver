@@ -24,9 +24,9 @@ Beim Raspberry Pi: SSH ist ab Werk ausgeschaltet (im Raspberry Pi Imager beim Be
 
 Empfohlen ist das Paket auf GitHub: Ein Befehl auf einem frischen Ubuntu- oder Debian-Server aktualisiert das System, richtet Git, Docker und `fail2ban` ein und installiert den Empfänger. Als normaler Benutzer mit `sudo` ausführen. Das Skript fragt am Anfang nach der Sprache (Deutsch oder English; oder gleich `--de` / `--en` anhängen).
 
-**Variante 1: automatische Domain über sslip.io (empfohlen für Server im Internet).** Keine eigene Domain, nichts zu beantragen: `203-0-113-7.sslip.io` zeigt automatisch auf die IP `203.0.113.7`, Caddy holt dafür ein echtes HTTPS-Zertifikat von Let's Encrypt. Beim Skript „Rechenzentrum (2)“ wählen und bei der Domain Enter drücken. Ports 80/tcp und 443/tcp müssen offen sein.
+**Variante 1: automatische Domain über sslip.io (empfohlen für Server im Internet).** Keine eigene Domain, nichts zu beantragen: `203-0-113-7.sslip.io` zeigt automatisch auf die IP `203.0.113.7`, Caddy holt dafür ein echtes HTTPS-Zertifikat von Let's Encrypt. Beim Skript „Rechenzentrum (2)“ wählen und bei der Domain Enter drücken. Ports 80/tcp und 443/tcp müssen offen sein. `--ssh-haerten` schaltet nach Rückfrage die SSH-Anmeldung mit Passwort ab. Ist kein SSH-Schlüssel hinterlegt, bleibt SSH unverändert.
 
-    wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh
+    wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --ssh-haerten
 
 **Variante 2: eigene Domain.** A-Eintrag auf die IP des Servers setzen, dann:
 
@@ -88,9 +88,9 @@ On the Raspberry Pi: SSH is off by default (enable it in Raspberry Pi Imager whe
 
 The recommended way is the package on GitHub: one command on a fresh Ubuntu or Debian server updates the system, sets up Git, Docker and `fail2ban`, and installs the receiver. Run it as a normal user with `sudo`. The script asks for the language first (German or English; or add `--de` / `--en`).
 
-**Option 1: automatic domain via sslip.io (recommended for internet servers).** No domain of your own, nothing to apply for: `203-0-113-7.sslip.io` automatically points to the IP `203.0.113.7`, and Caddy gets a real HTTPS certificate from Let's Encrypt for it. In the script choose "data center (2)" and press Enter at the domain question. Ports 80/tcp and 443/tcp must be open.
+**Option 1: automatic domain via sslip.io (recommended for internet servers).** No domain of your own, nothing to apply for: `203-0-113-7.sslip.io` automatically points to the IP `203.0.113.7`, and Caddy gets a real HTTPS certificate from Let's Encrypt for it. In the script choose "data center (2)" and press Enter at the domain question. Ports 80/tcp and 443/tcp must be open. `--ssh-haerten` turns off SSH password login after asking. If no SSH key is stored, SSH stays unchanged.
 
-    wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --en
+    wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --en --ssh-haerten
 
 **Option 2: your own domain.** Create an A record pointing to the server's IP, then:
 
