@@ -49,5 +49,6 @@ Ein Neustart ist nur nötig, wenn die Datei `/var/run/reboot-required` existiert
 ## Hinweise
 
 - In der Grundeinstellung (`compose.yaml`) ist `8181` (Verwaltung) auf `127.0.0.1` beschränkt; `install.sh` öffnet `8181` ohne `--caddy` für das eigene Netz (Datei `compose.override.yaml`). `8282/udp` (OBS) ist offen, der Zugriff ist durch den OBS-Schlüssel geschützt. Läuft OBS immer auf dem Server selbst, kann man in der `compose.yaml` bei `8282` ein `127.0.0.1:` davorsetzen.
+- Das Image gibt es ab `1.0.3` für `amd64` und `arm64`. Wer ohne Internet aus einer Datei `srtla-*.tar.gz` installiert, braucht die Datei für den passenden Prozessor und legt nur diese in den Paketordner.
 - Die Log-Grenzen (`max-size`, `max-file`) in der `compose.yaml` nicht entfernen.
 - Quelltext der geänderten Open-Source-Teile: Ordner `quellen/` und `NOTICE.md`.
