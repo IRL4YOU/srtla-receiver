@@ -23,10 +23,18 @@ Beim Raspberry Pi: SSH ist ab Werk ausgeschaltet (im Raspberry Pi Imager beim Be
 Ein Befehl auf einem frischen Ubuntu- oder Debian-Server (aktualisiert das System, richtet Git und Docker ein, installiert alles):
 
 ```bash
+wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --ssh-haerten
+```
+
+**Kostenlose Domain aus der IP (empfohlen):** Im Skript **2** (Rechenzentrum/Internet) wählen und bei der Domain einfach **Enter** drücken. Aus der öffentlichen IP des Servers entsteht eine Adresse wie `203-0-113-7.sslip.io` mit echtem HTTPS-Zertifikat von Let's Encrypt. Nichts zu kaufen oder anzumelden. Die Ports 80/tcp und 443/tcp müssen offen sein. `--ssh-haerten` schaltet nach Rückfrage die SSH-Anmeldung mit Passwort ab. Ist kein SSH-Schlüssel hinterlegt, bleibt SSH unverändert.
+
+Eigene Domain (sie muss auf den Server zeigen):
+
+```bash
 wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --caddy meine.domain.de --ssh-haerten
 ```
 
-Ohne Domain: `bash get.sh` ohne Optionen (Verwaltung im eigenen Netz über `http://IP:8181/schluessel`). Am Ende zeigt eine Zusammenfassung Adresse, Einmalcode und Ports. Im Rechenzentrum immer mit `--caddy DOMAIN`.
+Zu Hause ohne Domain: `bash get.sh` ohne Optionen und **1** wählen (Verwaltung im eigenen Netz über `http://IP:8181/schluessel`). Am Ende zeigt eine Zusammenfassung Adresse, Einmalcode und Ports.
 
 Die ganze Anleitung steht in [ANLEITUNG.md](ANLEITUNG.md), Optionen und Hintergründe in [DETAILS.md](DETAILS.md).
 
