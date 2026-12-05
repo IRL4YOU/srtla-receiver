@@ -15,13 +15,15 @@ Du brauchst **keine eigene Domain** und musst **nichts beantragen oder anmelden*
 **Warum das die beste Wahl ist:** Du bekommst einen eigenen Domainnamen, der **nichts kostet**, und ein **echtes, vom Browser anerkanntes Zertifikat** von Let's Encrypt. Es gibt keine Zertifikatswarnung, und Anmeldung, Passwort und Schlüssel laufen verschlüsselt über HTTPS. Das ist für die Verwaltung und die Statistikseite im Internet die sicherste Einrichtung, besser als der Zugriff nur über IP und Port. Nur wer einen festen, selbst gewählten Namen möchte, nimmt Variante 2.
 
 ```bash
-wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh
+wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --ssh-haerten
 ```
+
+`--ssh-haerten` schaltet nach Rückfrage die SSH-Anmeldung mit Passwort ab. Ist kein SSH-Schlüssel hinterlegt, bleibt SSH unverändert.
 
 Das Skript fragt nach der Sprache und danach, **wo der Server steht**. Wähle **2** (Rechenzentrum/Internet) und drücke bei der Frage nach der Domain einfach **Enter**. Die Adresse steht am Ende in der Zusammenfassung. Wer die Adresse selbst vorgeben will, setzt die IP mit Bindestrichen statt Punkten ein:
 
 ```bash
-wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --caddy 203-0-113-7.sslip.io
+wget -qO get.sh https://raw.githubusercontent.com/IRL4YOU/srtla-receiver/main/get.sh && bash get.sh --caddy 203-0-113-7.sslip.io --ssh-haerten
 ```
 
 Voraussetzungen und Hinweise:
@@ -89,13 +91,19 @@ cd srtla-receiver
 
 ## 2. Installieren
 
-Mit Domain (HTTPS) und SSH nur mit Schlüssel:
+Mit kostenloser Domain aus der IP (empfohlen, HTTPS, SSH nur mit Schlüssel): **2** wählen und bei der Domain **Enter** drücken.
+
+```bash
+bash install.sh --ssh-haerten
+```
+
+Mit eigener Domain:
 
 ```bash
 bash install.sh --caddy meine.domain.de --ssh-haerten
 ```
 
-Ohne Domain (Verwaltung im eigenen Netz über IP und Port):
+Zu Hause ohne Domain (Verwaltung im eigenen Netz über IP und Port, **1** wählen):
 
 ```bash
 bash install.sh
@@ -105,7 +113,7 @@ Das Skript lädt das Image, startet den Empfänger, richtet `fail2ban` ein und z
 
 ## 3. Verwaltung einrichten
 
-1. Die Adresse aus der Zusammenfassung öffnen (`https://meine.domain.de/schluessel` oder ohne Domain `http://<IP>:8181/schluessel`). Ohne Domain ist die Verbindung unverschlüsselt: nur im eigenen Netz verwenden. Im Rechenzentrum immer mit Domain installieren.
+1. Die Adresse aus der Zusammenfassung öffnen (mit kostenloser Domain z. B. `https://203-0-113-7.sslip.io/schluessel`, mit eigener Domain `https://meine.domain.de/schluessel`, ohne Domain `http://<IP>:8181/schluessel`). Ohne Domain ist die Verbindung unverschlüsselt: nur im eigenen Netz verwenden. Im Rechenzentrum immer mit Domain installieren.
 
 2. Einmalcode eingeben und ein Administrator-Passwort setzen (mindestens 12 Zeichen).
 3. Benutzer und Stream anlegen. Die Verwaltung zeigt dann Adressen und Schlüssel zum Kopieren.
