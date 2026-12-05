@@ -1,6 +1,6 @@
 # IRL4YOU SRTLA Receiver: Installation
 
-Du brauchst einen Linux-Server (Ubuntu oder Debian) mit Docker und Docker Compose und SSH-Zugang mit `sudo`. Für HTTPS im Internet brauchst du keine eigene Domain: die automatische sslip.io-Adresse (Variante 1) reicht.
+Du brauchst einen Linux-Server (Ubuntu oder Debian, `amd64` oder ARM mit 64 Bit, auch Raspberry Pi) mit Docker und Docker Compose und SSH-Zugang mit `sudo`. Für HTTPS im Internet brauchst du keine eigene Domain: die automatische sslip.io-Adresse (Variante 1) reicht.
 
 ## Schnellstart: ein Befehl
 
@@ -54,6 +54,16 @@ Bei der Frage, wo der Server steht, wählst du **1** (oder Enter). Die Verwaltun
 ### Was bei allen Varianten gleich ist
 
 Während der Installation läuft nur ein Fortschrittsbalken. Am Ende zeigt das Skript in einer Zusammenfassung die **Adresse der Verwaltung**, den **Einmalcode**, die Sendeadressen und die freizugebenden Ports. Das Paket liegt danach in `~/srtla-receiver` (dort später auch `bash update.sh`). Weiter mit Schritt 3. Wer es lieber von Hand macht, nimmt die Schritte 0 bis 2.
+
+## Raspberry Pi und ARM
+
+Ab `1.0.3` gibt es das Image für normale PCs und Server (`amd64`) und für ARM mit 64 Bit (`arm64`). Docker wählt automatisch das passende, die Befehle für Installation und Update sind dieselben.
+
+Getestet auf einem Raspberry Pi 3 Model B+ (1 GB) mit Raspberry Pi OS Lite (64 Bit): Installation, 164 Funktionstests und ein 1080p-Testbild mit Wiedergabe. Bis 30 Mbit/s lag die Gesamtauslastung unter 20 %. Mit steigender Bitrate gingen mehr Pakete verloren und wurden erneut angefordert (bei 20 Mbit/s 180, bei 30 Mbit/s rund 1100 in 60 Sekunden, keines endgültig verworfen). Gemessen im Heimnetz per Kabel, nicht über Mobilfunk. Andere ARM-Geräte und ARM-Server sind nicht getestet, 32-Bit-Systeme werden nicht unterstützt.
+
+Beim Raspberry Pi: SSH ist ab Werk ausgeschaltet (im Raspberry Pi Imager beim Beschreiben einschalten), und das Netzteil muss ausreichen (beim Pi 3 B+ 5 V und mindestens 2,5 A).
+
+Zu Hause nimmst du Variante 3 (ohne Domain).
 
 ## 0. Frischer Server: Git und Docker installieren
 
