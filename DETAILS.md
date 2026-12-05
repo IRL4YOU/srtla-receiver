@@ -4,8 +4,8 @@
 
 | Option | Wirkung |
 |---|---|
+| (ohne `--caddy`) | Das Skript fragt, wo der Server steht. **2** (Rechenzentrum), dann bei der Domain **Enter**: kostenlose Adresse aus der IP (`…sslip.io`) mit HTTPS von Let's Encrypt, empfohlen für Server im Internet; stattdessen kann eine eigene Domain eingegeben werden. **1** (Enter): zu Hause, Verwaltung direkt über IP und Port, `http://IP:8181/schluessel`, unverschlüsselt, nur für das eigene Netz. |
 | `--caddy DOMAIN` | HTTPS für die Verwaltung (Caddy mit automatischem Zertifikat). Die Domain muss auf den Server zeigen, Ports 80 und 443 müssen offen sein. |
-| (ohne `--caddy`) | Das Skript fragt, wo der Server steht. **1** (Enter): Verwaltung direkt über IP und Port, `http://IP:8181/schluessel`, unverschlüsselt, nur für das eigene Netz. **2**: Rechenzentrum, eigene Domain oder automatische Adresse aus der IP (`…sslip.io`), HTTPS mit Let's Encrypt. |
 | `--https-ip` | Stattdessen HTTPS über die IP mit selbst signiertem Zertifikat (Caddy, Port 443). Der Browser warnt einmal. |
 | `--ohne-https` | Verwaltung nur lokal auf dem Server, Zugriff per SSH-Tunnel (`ssh -L 8181:127.0.0.1:8181 benutzer@server`, dann `http://localhost:8181/schluessel`). |
 | `--ausfuehrlich` | Alle Meldungen zeigen. Sonst erscheint nur ein Fortschrittsbalken und am Ende eine Zusammenfassung (Protokoll in `/tmp/irl4you-install-*.log`). |
