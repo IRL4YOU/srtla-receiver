@@ -5,6 +5,7 @@
 - Deutlich weniger Log: Fragt eine Wiedergabe (OBS) an, obwohl niemand sendet, steht das einmal im Log, danach nur noch alle 10 Minuten als Zusammenfassung.
 - Interne Vergleichswerte des SRTLA-Empfängers stehen nicht mehr im Log.
 - Auch die Meldungen des SRTLA-Empfängers laufen jetzt durch den Filter, der Schlüssel unkenntlich macht.
+- Nachtrag 05.12.2026: Das Image gibt es jetzt zusätzlich für ARM mit 64 Bit (`arm64`, getestet auf Raspberry Pi 3 B+). Die Fassung für `amd64` ist unverändert.
 
 ## 1.0.2
 
