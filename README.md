@@ -6,6 +6,10 @@ Empfänger für IRL-Streaming: nimmt gebündelte Mobilfunk-Übertragungen (SRTLA
 
 Ausführliche Anleitung: [irl4you.de/srtla-server-docker.html](https://irl4you.de/srtla-server-docker.html) (English: [irl4you.de/en/srtla-server-docker.html](https://irl4you.de/en/srtla-server-docker.html)). Hintergrund zu SRTLA: [irl4you.de/srtla.html](https://irl4you.de/srtla.html) (English: [irl4you.de/en/srtla.html](https://irl4you.de/en/srtla.html)).
 
+## Keine Portfreigaben zu Hause
+
+Läuft der Empfänger auf einem Server im Rechenzentrum, müssen am eigenen Router keine Ports geöffnet werden: Sende-App und OBS verbinden sich selbst mit dem Server. Die Ports werden nur dort freigegeben. Das hilft besonders bei Anschlüssen ohne eigene öffentliche IPv4-Adresse (DS-Lite, CGNAT). In der Regel genügt ein kleiner, günstiger Mietserver mit öffentlicher IPv4-Adresse.
+
 ## Schnellstart
 
 Ein Befehl auf einem frischen Ubuntu- oder Debian-Server (aktualisiert das System, richtet Git und Docker ein, installiert alles):
