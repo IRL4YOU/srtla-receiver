@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.1.1
+
+- Behoben: In der englischen Oberfläche war der Kasten mit den Zugangsdaten eines neuen Empfängers (Adresse, Benutzername, Passwort) deutsch. Er folgt jetzt der gewählten Sprache, auch der Text zum Kopieren.
+- Die Fußzeile der Oberfläche trägt die neue Bezeichnung „SRTLA-Docker-Container inklusive Restreamer“ (englisch „SRTLA Docker container including Restreamer“).
+- Sonst unverändert gegenüber 1.1.0, Daten und Einstellungen bleiben beim Update erhalten.
+
 ## 1.1.0
 
 - Neu: Ein eingehender Stream kann unverändert an mehrere Personen verteilt werden (Restreamer). Der Streamer legt Empfänger mit Benutzername und Startpasswort an (Passwortwechsel beim ersten Anmelden). Jeder Empfänger sieht nur die OBS-Adresse und die NOALBS-Statistikadresse der für ihn freigegebenen Streams, mit eigenen Schlüsseln.
