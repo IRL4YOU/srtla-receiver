@@ -1,8 +1,8 @@
-# IRL4YOU SRTLA Receiver
+# IRL4YOU SRTLA-Docker-Container inklusive Restreamer
 
 🇩🇪 Deutsch · [🇬🇧 English below](#english)
 
-Empfänger für IRL-Streaming: nimmt gebündelte Mobilfunk-Übertragungen (SRTLA) und reines SRT an, gibt den Stream per SRT an OBS weiter und zeigt Statistiken an (auch für NOALBS). Mit Benutzer- und Schlüsselverwaltung im Browser (Deutsch und English, Umschalter oben in der Leiste), automatischen Sicherungen und Schutz gegen Passwort-Raten.
+SRTLA-Docker-Container inklusive Restreamer für IRL-Streaming: nimmt gebündelte Mobilfunk-Übertragungen (SRTLA) und reines SRT an, gibt den Stream per SRT an OBS weiter und verteilt ihn auf Wunsch unverändert an mehrere Empfänger mit eigenen Zugängen. Zeigt Statistiken an (auch für NOALBS). Mit Benutzer- und Schlüsselverwaltung, Sicherungen und Schutz gegen Passwort-Raten, als Docker-Image.
 
 Anleitung und Quelltext der geänderten Open-Source-Teile: https://github.com/IRL4YOU/srtla-receiver
 
@@ -11,6 +11,21 @@ Ausführliche Anleitung auf Deutsch: https://irl4you.de/srtla-server-docker.html
 ## Keine Portfreigaben zu Hause
 
 Läuft der Empfänger auf einem Server im Rechenzentrum, müssen am eigenen Router keine Ports geöffnet werden: Sende-App und OBS verbinden sich selbst mit dem Server. Die Ports werden nur dort freigegeben. Das hilft besonders bei Anschlüssen ohne eigene öffentliche IPv4-Adresse (DS-Lite, CGNAT). In der Regel genügt ein kleiner, günstiger Mietserver mit öffentlicher IPv4-Adresse.
+
+## Ein Stream, mehrere Empfänger (Restreamer)
+
+Ab `1.1.0` kann ein eingehender Stream unverändert an mehrere Personen verteilt werden, ohne Umcodieren. Jede Person bekommt eigene Zugangsdaten und sieht nur die Adressen für OBS und für NOALBS (Bitrate). Das Weiterreichen eines einzelnen Links entfällt, der Zugang läuft über Benutzername und Passwort.
+
+- Der Streamer legt in der Verwaltung bei seinem Konto unter **Restreamer-Empfänger** einen Empfänger an (Name, Streams zum Freigeben). Das Startpasswort wird einmal angezeigt. Beim ersten Anmelden muss der Empfänger ein eigenes Passwort wählen.
+- Der Empfänger meldet sich unter derselben Adresse an (`/schluessel`) und sieht die OBS-Adresse, die NOALBS-Statistikadresse und den Namen des Streams, mit eigenen Schlüsseln.
+- Der Administrator legt je Benutzer fest, wie viele Empfänger möglich sind (0 bis 50, Standard 0). Das geht auch für schon vorhandene Benutzer.
+- Ein Empfänger lässt sich sperren (neue Verbindungen sofort) oder sperren und laufende Verbindungen trennen (der Sender wird dabei kurz getrennt, ein einzelner Zuschauer kann nicht getrennt werden).
+- Fehlgeschlagene Anmeldungen und das Durchprobieren von Statistikschlüsseln fallen unter `fail2ban`. Anlegen und Löschen von Empfängern stehen im Sicherheitsprotokoll.
+- Sinnvoll mit Domain (Server im Rechenzentrum), weil die Verwaltung dort von außen erreichbar ist. Zu Hause ohne Domain nur im eigenen Netz.
+
+Ausführlich: https://github.com/IRL4YOU/srtla-receiver/blob/main/RESTREAMER.md
+
+Mehrlast gemessen (Heim-VM und Raspberry Pi 3 B+, per Kabel, NOALBS-Abfrage jede Sekunde): je Zuschauer etwa 0,006 bis 0,015 CPU-Kerne und 2 bis 4 MB Speicher auf der VM. Die Grenze ist die Datenrate: ausgehend wird Zuschauer × Bitrate gesendet. Auf dem Raspberry Pi 3 B+ liefen 10 Zuschauer bei 20 Mbit/s (200 Mbit/s ausgehend) mit 51 % Gesamtauslastung und 48 °C, dort ist die Netzgrenze des Pi erreicht; bei 8 Mbit/s waren es 31 %.
 
 ## Raspberry Pi und ARM
 
@@ -54,7 +69,7 @@ Ohne Internet auf dem Server: eine Image-Datei `srtla-*.tar.gz` (mit `.sha256`) 
 
 ## Tags
 
-`1.0.3` (feste Version: deutlich weniger Log), `1.0.2` (aktuelle Paketstände), `1.0.1` (zweisprachige Oberfläche, Sprachabfrage bei Installation und Update), `1.0.0`, `latest` (neueste Version, wird von `update.sh` verwendet). Ab `1.0.3` ist das Image für `amd64` und `arm64` gebaut, ältere Versionen nur für `amd64`. `1.0.3-arm64` enthält nur die ARM-Fassung.
+`1.1.0` (feste Version: Empfänger-Zugänge, ein Stream für mehrere OBS/NOALBS), `1.0.3` (deutlich weniger Log), `1.0.2` (aktuelle Paketstände), `1.0.1` (zweisprachige Oberfläche, Sprachabfrage bei Installation und Update), `1.0.0`, `latest` (neueste Version, wird von `update.sh` verwendet). Ab `1.0.3` ist das Image für `amd64` und `arm64` gebaut, ältere Versionen nur für `amd64`. `1.0.3-arm64` enthält nur die ARM-Fassung.
 
 **Nur das Image ohne Paket:** läuft ohne `fail2ban` und ohne die Trennung des Schlüssels vom Datenvolumen. Das Paket ist der empfohlene Weg.
 
@@ -66,7 +81,7 @@ Ohne Internet auf dem Server: eine Image-Datei `srtla-*.tar.gz` (mit `.sha256`) 
 
 ## English
 
-Receiver for IRL streaming: accepts bonded cellular streams (SRTLA) and plain SRT, passes the stream on to OBS via SRT and shows statistics (also for NOALBS). With user and key management in the browser (German and English, switch in the top bar), automatic backups and protection against password guessing.
+SRTLA Docker container including restreamer for IRL streaming: accepts bonded cellular streams (SRTLA) and plain SRT, passes the stream on to OBS via SRT, optionally distributes it unchanged to several recipients with their own logins, and shows statistics (also for NOALBS). With user and key management in the browser (German and English, switch in the top bar), automatic backups and protection against password guessing.
 
 Instructions and source code of the modified open-source parts: https://github.com/IRL4YOU/srtla-receiver
 
@@ -75,6 +90,21 @@ Detailed guide in English: https://irl4you.de/en/srtla-server-docker.html
 ### No port forwarding at home
 
 If the receiver runs on a server in a data centre, you don't need to open any ports on your own router: the sending app and OBS connect to the server themselves. Ports are only opened there. This helps especially with connections that have no public IPv4 address of their own (DS-Lite, CGNAT). A small, inexpensive rented server with a public IPv4 address is usually enough.
+
+### One stream, several recipients (restreamer)
+
+Starting with `1.1.0` one incoming stream can be passed on unchanged to several people, without re-encoding. Each person gets their own credentials and only sees the addresses for OBS and for NOALBS (bitrate). Access is by user name and password instead of a link that could be forwarded.
+
+- The streamer creates a recipient in the admin page under **Restreamer recipients** in their account (name, streams to share). The start password is shown once; at first login the recipient must choose their own.
+- The recipient signs in at the same address (`/schluessel`) and sees the OBS address, the NOALBS statistics address and the stream name, with their own keys.
+- The administrator sets per user how many recipients are allowed (0 to 50, default 0), also for existing users.
+- A recipient can be blocked (new connections at once) or blocked and disconnected (the sender is dropped briefly; a single viewer cannot be disconnected).
+- Failed logins and the guessing of statistics keys are covered by `fail2ban`. Creating and deleting recipients is written to the security log.
+- Makes most sense with a domain (server in a data centre). At home without a domain it is reachable in the local network only.
+
+In detail: https://github.com/IRL4YOU/srtla-receiver/blob/main/RESTREAMER.md
+
+Measured extra load (home VM and Raspberry Pi 3 B+, wired, NOALBS polling every second): about 0.006 to 0.015 CPU cores and 2 to 4 MB memory per viewer on the VM. The limit is the data rate: outgoing traffic is viewers × bitrate. On the Raspberry Pi 3 B+, 10 viewers at 20 Mbit/s (200 Mbit/s outgoing) ran at 51 % total load and 48 °C, which is the pi's network limit; at 8 Mbit/s it was 31 %.
 
 ### Raspberry Pi and ARM
 
@@ -118,7 +148,7 @@ Without internet on the server: put an image file `srtla-*.tar.gz` (with `.sha25
 
 ### Tags
 
-`1.0.3` (fixed version: much less logging), `1.0.2` (current packages), `1.0.1` (bilingual interface, language prompt for install and update), `1.0.0`, `latest` (newest version, used by `update.sh`). Starting with `1.0.3` the image is built for `amd64` and `arm64`; older versions are `amd64` only. `1.0.3-arm64` contains just the ARM build.
+`1.1.0` (fixed version: recipient logins, one stream for several OBS/NOALBS), `1.0.3` (much less logging), `1.0.2` (current packages), `1.0.1` (bilingual interface, language prompt for install and update), `1.0.0`, `latest` (newest version, used by `update.sh`). Starting with `1.0.3` the image is built for `amd64` and `arm64`; older versions are `amd64` only. `1.0.3-arm64` contains just the ARM build.
 
 **Image only, without the package:** runs without `fail2ban` and without keeping the key separate from the data volume. The package is the recommended way.
 

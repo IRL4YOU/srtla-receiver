@@ -1,4 +1,4 @@
-# IRL4YOU SRTLA Receiver: Installation
+# IRL4YOU SRTLA-Docker-Container inklusive Restreamer: Installation
 
 Du brauchst einen Linux-Server (Ubuntu oder Debian, `amd64` oder ARM mit 64 Bit, auch Raspberry Pi) mit Docker und Docker Compose und SSH-Zugang mit `sudo`. Für HTTPS im Internet brauchst du keine eigene Domain: die automatische sslip.io-Adresse (Variante 1) reicht.
 
@@ -160,6 +160,17 @@ Zeigt die Verwaltung danach noch die alte Version, lade die Seite hart neu und p
 ## 6. Sicherung
 
 In der Verwaltung unter **Sicherheit und Sicherungen** gibt es automatische Sicherungen und den Knopf **Sicherung herunterladen** (mit eigenem Passwort). Lade nach größeren Änderungen eine herunter und bewahre sie außerhalb des Servers auf. Wiederherstellen: neu installieren, Administrator anlegen, Sicherung einspielen. Den Ordner `secrets/` zusammen mit der Sicherung aufbewahren, nicht weitergeben.
+
+## Streams an mehrere Empfänger weitergeben (ab 1.1.0)
+
+Ein eingehender Stream lässt sich unverändert an mehrere Personen verteilen, ohne Umcodieren. Jede Person bekommt eigene Zugangsdaten und trägt die Adressen in ihr OBS und ihr NOALBS ein.
+
+1. In der Verwaltung beim eigenen Konto den Block **Restreamer-Empfänger** öffnen, Namen eingeben und die Streams ankreuzen, die der Empfänger sehen darf. Das Startpasswort wird **einmal** angezeigt: kopieren und zusammen mit der Adresse der Verwaltung weitergeben.
+2. Der Empfänger öffnet dieselbe Adresse (`https://DOMAIN/schluessel`), meldet sich an und wählt beim ersten Mal ein eigenes Passwort. Danach sieht er die OBS-Adresse, die NOALBS-Statistikadresse und den Namen des Streams.
+3. **Sperren** wirkt sofort für neue Verbindungen. **Sperren und Verbindungen trennen** trennt zusätzlich laufende Wiedergaben, dabei wird der Sender kurz getrennt (ein einzelner Zuschauer lässt sich technisch nicht trennen). Löschen, Passwort neu setzen und andere Streams freigeben gehen am selben Eintrag.
+4. Wie viele Empfänger ein Benutzer anlegen darf, stellt der Administrator beim Benutzer unter **Konto verwalten** ein (0 bis 50, Standard 0). Das gilt auch für schon vorhandene Benutzer.
+
+Hinweise: Jeder Zuschauer belastet die Leitung des Servers mit der vollen Bitrate des Streams (10 Zuschauer bei 20 Mbit/s sind 200 Mbit/s ausgehend). Sinnvoll ist das vor allem mit Domain; zu Hause ohne Domain ist die Verwaltung nur im eigenen Netz erreichbar.
 
 ## Hilfe, Wünsche und Anregungen
 

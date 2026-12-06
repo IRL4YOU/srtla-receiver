@@ -1,14 +1,29 @@
-# IRL4YOU SRTLA Receiver
+# IRL4YOU SRTLA-Docker-Container inklusive Restreamer
 
-Empfänger für IRL-Streaming: nimmt gebündelte Mobilfunk-Übertragungen (SRTLA) und reines SRT an, gibt den Stream per SRT an OBS weiter und zeigt Statistiken an (auch für NOALBS). Mit Benutzer- und Schlüsselverwaltung, Sicherungen und Schutz gegen Passwort-Raten, als Docker-Image.
+SRTLA-Docker-Container inklusive Restreamer für IRL-Streaming: nimmt gebündelte Mobilfunk-Übertragungen (SRTLA) und reines SRT an, gibt den Stream per SRT an OBS weiter und verteilt ihn auf Wunsch unverändert an mehrere Empfänger mit eigenen Zugängen. Zeigt Statistiken an (auch für NOALBS). Mit Benutzer- und Schlüsselverwaltung, Sicherungen und Schutz gegen Passwort-Raten, als Docker-Image.
 
-*English in short:* SRTLA/SRT ingest with per-stream keys, web admin, backups and fail2ban hardening, packaged as a Docker image. Documentation is in German.
+*English in short:* SRTLA Docker container including restreamer: SRTLA/SRT ingest with per-stream keys, one stream passed on unchanged to several recipients with their own logins (OBS and NOALBS), web admin, backups and fail2ban hardening, packaged as a Docker image. Documentation is in German.
 
 Ausführliche Anleitung: [irl4you.de/srtla-server-docker.html](https://irl4you.de/srtla-server-docker.html) (English: [irl4you.de/en/srtla-server-docker.html](https://irl4you.de/en/srtla-server-docker.html)). Hintergrund zu SRTLA: [irl4you.de/srtla.html](https://irl4you.de/srtla.html) (English: [irl4you.de/en/srtla.html](https://irl4you.de/en/srtla.html)).
 
 ## Keine Portfreigaben zu Hause
 
 Läuft der Empfänger auf einem Server im Rechenzentrum, müssen am eigenen Router keine Ports geöffnet werden: Sende-App und OBS verbinden sich selbst mit dem Server. Die Ports werden nur dort freigegeben. Das hilft besonders bei Anschlüssen ohne eigene öffentliche IPv4-Adresse (DS-Lite, CGNAT). In der Regel genügt ein kleiner, günstiger Mietserver mit öffentlicher IPv4-Adresse.
+
+## Ein Stream, mehrere Empfänger (Restreamer)
+
+Ab `1.1.0` kann ein eingehender Stream unverändert an mehrere Personen verteilt werden, ohne Umcodieren. Jede Person bekommt eigene Zugangsdaten und sieht nur die Adressen für OBS und für NOALBS (Bitrate). Das Weiterreichen eines einzelnen Links entfällt, der Zugang läuft über Benutzername und Passwort.
+
+- Der Streamer legt in der Verwaltung bei seinem Konto unter **Restreamer-Empfänger** einen Empfänger an (Name, Streams zum Freigeben). Das Startpasswort wird einmal angezeigt. Beim ersten Anmelden muss der Empfänger ein eigenes Passwort wählen.
+- Der Empfänger meldet sich unter derselben Adresse an (`/schluessel`) und sieht die OBS-Adresse, die NOALBS-Statistikadresse und den Namen des Streams, mit eigenen Schlüsseln.
+- Der Administrator legt je Benutzer fest, wie viele Empfänger möglich sind (0 bis 50, Standard 0). Das geht auch für schon vorhandene Benutzer.
+- Ein Empfänger lässt sich sperren (neue Verbindungen sofort) oder sperren und laufende Verbindungen trennen (der Sender wird dabei kurz getrennt, ein einzelner Zuschauer kann nicht getrennt werden).
+- Fehlgeschlagene Anmeldungen und das Durchprobieren von Statistikschlüsseln fallen unter `fail2ban`. Anlegen und Löschen von Empfängern stehen im Sicherheitsprotokoll.
+- Sinnvoll mit Domain (Server im Rechenzentrum), weil die Verwaltung dort von außen erreichbar ist. Zu Hause ohne Domain nur im eigenen Netz.
+
+Ausführlich: [RESTREAMER.md](RESTREAMER.md) (Einrichtung, Schlüssel, Sperren, Schutz, Grenzen, Deutsch und English).
+
+Mehrlast gemessen (Heim-VM und Raspberry Pi 3 B+, per Kabel, NOALBS-Abfrage jede Sekunde): je Zuschauer etwa 0,006 bis 0,015 CPU-Kerne und 2 bis 4 MB Speicher auf der VM. Die Grenze ist die Datenrate: ausgehend wird Zuschauer × Bitrate gesendet. Auf dem Raspberry Pi 3 B+ liefen 10 Zuschauer bei 20 Mbit/s (200 Mbit/s ausgehend) mit 51 % Gesamtauslastung und 48 °C, dort ist die Netzgrenze des Pi erreicht; bei 8 Mbit/s waren es 31 %.
 
 ## Raspberry Pi und ARM
 

@@ -1,6 +1,6 @@
 # NOTICE: Fremdkomponenten, Lizenzen und Quelltext
 
-IRL4YOU SRTLA Receiver besteht aus eigenen Teilen und aus Open-Source-Komponenten anderer Projekte. Wir danken den Autoren.
+IRL4YOU SRTLA-Docker-Container inklusive Restreamer (Image `irl4you/srtla-receiver`) besteht aus eigenen Teilen und aus Open-Source-Komponenten anderer Projekte. Wir danken den Autoren.
 
 ## Enthaltene Komponenten
 
@@ -15,7 +15,7 @@ IRL4YOU SRTLA Receiver besteht aus eigenen Teilen und aus Open-Source-Komponente
 Die vollstaendigen Lizenztexte liegen im Image unter `/usr/share/licenses/irl4you/`.
 
 Die Verwaltungsoberflaeche (Schluesselverwaltung, Benutzer, Sicherungen, Sicherheitsprotokoll, Weboberflaeche) ist ein eigenes Programm, das ueber
-Web-Schnittstellen mit dem Empfaenger spricht. Sie ist nicht quelloffen und darf zusammen mit diesem Image kostenlos genutzt werden, nach der Nutzungslizenz in `LICENSE` (kein Verkauf, kein Angebot als Dienst, keine Weitergabe, Name bleibt erhalten).
+Web-Schnittstellen mit dem Empfaenger spricht. Sie ist nicht quelloffen, ihr Quelltext wird nicht veröffentlicht (im Image liegt sie nur verkleinert), und sie darf zusammen mit diesem Image kostenlos genutzt werden, nach der Nutzungslizenz in `LICENSE` (kein Verkauf, kein Angebot als Dienst, keine Weitergabe, Name bleibt erhalten).
 
 ## Quelltext (Angebot nach AGPL-3.0 und MPL-2.0)
 

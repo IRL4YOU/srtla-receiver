@@ -1,5 +1,17 @@
 # Änderungen
 
+## 1.1.0
+
+- Neu: Ein eingehender Stream kann unverändert an mehrere Personen verteilt werden (Restreamer). Der Streamer legt Empfänger mit Benutzername und Startpasswort an (Passwortwechsel beim ersten Anmelden). Jeder Empfänger sieht nur die OBS-Adresse und die NOALBS-Statistikadresse der für ihn freigegebenen Streams, mit eigenen Schlüsseln.
+- Der Administrator legt je Benutzer die Zahl möglicher Empfänger fest (0 bis 50, Standard 0), auch für vorhandene Benutzer. Beim Update bleiben alle Daten erhalten (Datenbank wird selbständig auf Schema 2 gebracht).
+- Empfänger lassen sich sperren, entsperren, löschen und neu mit Passwort versehen. Anlegen und Löschen von Empfängern stehen im Sicherheitsprotokoll, fehlgeschlagene Anmeldungen und das Durchprobieren von Statistikschlüsseln im Log für `fail2ban`.
+- Behoben: Bei etwa 20 und mehr gleichzeitigen Abspielern brach die NOALBS-Statistik ab („too big subrequest response“). Der interne Puffer ist vergrößert.
+- Die Oberfläche im Image ist verkleinert ausgeliefert (kein lesbarer Quelltext mehr im Paket). Der Quelltext der Oberfläche wird nicht mehr veröffentlicht, siehe `LICENSE` und `NOTICE.md`.
+- Ausführliche Beschreibung: `RESTREAMER.md` (Deutsch und English).
+- Neue Bezeichnung: „SRTLA-Docker-Container inklusive Restreamer“. Name des Images (`irl4you/srtla-receiver`) und Updateweg bleiben gleich.
+- Gemessen: Mehrlast je Zuschauer, Raspberry Pi 3 B+ bei 10 Zuschauern und 20 Mbit/s: 51 % Gesamtauslastung (Netzgrenze des Pi erreicht).
+
+
 ## 1.0.3
 
 - Deutlich weniger Log: Fragt eine Wiedergabe (OBS) an, obwohl niemand sendet, steht das einmal im Log, danach nur noch alle 10 Minuten als Zusammenfassung.
