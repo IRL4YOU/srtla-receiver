@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.1.3
+
+- Keine Warnmeldungen mehr beim Start (`tini`, Log-Pegel des SRT-Servers, Verbindungsversuch beim Hochfahren). Es waren keine Fehler, sie sahen nur so aus.
+- Die Dateien der Oberfläche werden komprimiert übertragen, sie lädt dadurch schneller. CSS ist zusätzlich verkleinert.
+- Sonst unverändert gegenüber 1.1.2, Daten und Einstellungen bleiben beim Update erhalten.
+
 ## 1.1.2
 
 - Sicherheitsupdate der Systempakete im Image: nginx und njs-Modul 1.30.9 (schließt CVE-2026-137663, -141128, -141132, -141133, -141135, -141138), busybox 1.37.0-r35, apk-tools 3.0.14.

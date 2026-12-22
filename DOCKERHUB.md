@@ -69,7 +69,7 @@ Ohne Internet auf dem Server: eine Image-Datei `srtla-*.tar.gz` (mit `.sha256`) 
 
 ## Tags
 
-`1.1.2` (Sicherheitsupdate der Systempakete), `1.1.1` (Korrektur der englischen Oberfläche, Fußzeile), `latest` (neueste Version, wird von `update.sh` verwendet). Das Image ist für `amd64` und `arm64` gebaut.
+`1.1.3` (keine Startwarnungen mehr, Oberfläche lädt schneller), `1.1.2` (Sicherheitsupdate der Systempakete), `latest` (neueste Version, wird von `update.sh` verwendet). Das Image ist für `amd64` und `arm64` gebaut.
 
 **Nur das Image ohne Paket:** läuft ohne `fail2ban` und ohne die Trennung des Schlüssels vom Datenvolumen. Das Paket ist der empfohlene Weg.
 
@@ -148,7 +148,7 @@ Without internet on the server: put an image file `srtla-*.tar.gz` (with `.sha25
 
 ### Tags
 
-`1.1.2` (security update of system packages), `1.1.1` (fix for the English interface, footer), `latest` (newest version, used by `update.sh`). The image is built for `amd64` and `arm64`.
+`1.1.3` (no more warnings at startup, interface loads faster), `1.1.2` (security update of system packages), `latest` (newest version, used by `update.sh`). The image is built for `amd64` and `arm64`.
 
 **Image only, without the package:** runs without `fail2ban` and without keeping the key separate from the data volume. The package is the recommended way.
 
