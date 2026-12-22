@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.1.2
+
+- Sicherheitsupdate der Systempakete im Image: nginx und njs-Modul 1.30.9 (schließt CVE-2026-137663, -141128, -141132, -141133, -141135, -141138), busybox 1.37.0-r35, apk-tools 3.0.14.
+- Sonst unverändert gegenüber 1.1.1, Daten und Einstellungen bleiben beim Update erhalten. Bitte aktualisieren.
+
 ## 1.1.1
 
 - Behoben: In der englischen Oberfläche war der Kasten mit den Zugangsdaten eines neuen Empfängers (Adresse, Benutzername, Passwort) deutsch. Er folgt jetzt der gewählten Sprache, auch der Text zum Kopieren.
